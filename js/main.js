@@ -608,8 +608,15 @@ function initContactForm() {
     e.preventDefault();
     const name = document.getElementById('form-name').value.trim();
     const email = document.getElementById('form-email').value.trim();
+    const target = document.getElementById('form-target') ? document.getElementById('form-target').value : 'personal';
     const subject = document.getElementById('form-subject').value.trim();
     const message = document.getElementById('form-message').value.trim();
+
+    // Seçilen hedefe göre alıcı e-posta ve etiket belirle
+    const isStudio = (target === 'studio');
+    const destEmail = isStudio ? 'viscoragames@gmail.com' : 'hamzakarkin67@gmail.com';
+    const destLabel = isStudio ? 'CyberCore Interactive Stüdyosu' : 'Hamza Eren Karkın';
+    const subjectPrefix = isStudio ? '[CyberCore Stüdyo & Oyun]' : '[Kişisel & Kariyer]';
 
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalContent = submitBtn.innerHTML;
@@ -617,17 +624,18 @@ function initContactForm() {
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>E-Posta Gönderiliyor...</span>';
 
     try {
-      // FormSubmit AJAX API üzerinden doğrudan hamzakarkin67@gmail.com adresine gönder
-      const response = await fetch('https://formsubmit.co/ajax/hamzakarkin67@gmail.com', {
+      // FormSubmit AJAX API üzerinden seçilen e-posta adresine gönder
+      const response = await fetch(`https://formsubmit.co/ajax/${destEmail}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
+          'Departman / Hedef': destLabel,
           'Gönderen': name,
           'E-Posta': email,
-          '_subject': `[CyberCore Web Portalı] ${subject}`,
+          '_subject': `${subjectPrefix} ${subject}`,
           'Mesaj': message,
           '_captcha': 'false',
           '_template': 'table'
@@ -642,7 +650,7 @@ function initContactForm() {
           alertBox.style.display = 'block';
           alertBox.innerHTML = `
             <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #a7f3d0; padding: 14px 18px; border-radius: 10px; margin-top: 15px; font-size: 0.95rem; line-height: 1.5;">
-              ✓ <strong>Teşekkürler ${name}!</strong> Mesajınız başarıyla doğrudan Hamza Eren Karkın'ın gelen kutusuna (<code>hamzakarkin67@gmail.com</code>) iletildi. En kısa sürede yanıtlanacaktır.
+              ✓ <strong>Harika ${name}!</strong> Mesajınız başarıyla <strong>${destLabel}</strong> gelen kutusuna (<code>${destEmail}</code>) iletildi. En kısa sürede yanıtlanacaktır.
             </div>
           `;
           setTimeout(() => {
@@ -655,15 +663,15 @@ function initContactForm() {
     } catch (err) {
       console.warn('FormSubmit AJAX iletimi yapılamadı, doğrudan e-posta istemcisi tetikleniyor:', err);
 
-      // Fallback: Kullanıcının e-posta istemcisini (Outlook, Gmail, Thunderbird, Mail) otomatik aç
-      const mailtoUrl = `mailto:hamzakarkin67@gmail.com?subject=${encodeURIComponent('[CyberCore Portfolyo] ' + subject)}&body=${encodeURIComponent('Ad Soyad: ' + name + '\nE-posta: ' + email + '\n\nMesaj:\n' + message)}`;
+      // Fallback: Kullanıcının cihazındaki varsayılan e-posta istemcisini aç
+      const mailtoUrl = `mailto:${destEmail}?subject=${encodeURIComponent(subjectPrefix + ' ' + subject)}&body=${encodeURIComponent('Ad Soyad: ' + name + '\nE-posta: ' + email + '\nDepartman: ' + destLabel + '\n\nMesaj:\n' + message)}`;
       window.location.href = mailtoUrl;
 
       if (alertBox) {
         alertBox.style.display = 'block';
         alertBox.innerHTML = `
           <div style="background: rgba(56, 189, 248, 0.15); border: 1px solid var(--cyan); color: #bae6fd; padding: 14px 18px; border-radius: 10px; margin-top: 15px; font-size: 0.95rem; line-height: 1.5;">
-            ℹ️ E-posta uygulamanız açıldı. Ayrıca mesajınızı doğrudan <a href="mailto:hamzakarkin67@gmail.com" style="color: var(--cyan); font-weight: 700; text-decoration: underline;">hamzakarkin67@gmail.com</a> adresine iletebilirsiniz.
+            ℹ️ E-posta uygulamanız açıldı. Ayrıca mesajınızı doğrudan <a href="mailto:${destEmail}" style="color: var(--cyan); font-weight: 700; text-decoration: underline;">${destEmail}</a> adresine iletebilirsiniz.
           </div>
         `;
       }
