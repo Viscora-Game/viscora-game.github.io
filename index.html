@@ -707,26 +707,28 @@
             <h3 class="form-title">Doğrudan Mesaj Gönderin</h3>
             <p class="form-subtitle">Formu doldurarak doğrudan geliştirici e-posta gelen kutusuna mesaj bırakabilirsiniz.</p>
 
-            <form class="contact-form" id="developer-contact-form">
+            <form class="contact-form" id="developer-contact-form" action="https://formsubmit.co/hamzakarkin67@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="form-name">Adınız &amp; Soyadınız:</label>
-                  <input type="text" id="form-name" class="form-input" placeholder="Örn: Ahmet Yılmaz" required>
+                  <input type="text" id="form-name" name="name" class="form-input" placeholder="Örn: Ahmet Yılmaz" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="form-email">E-Posta Adresiniz:</label>
-                  <input type="email" id="form-email" class="form-input" placeholder="Örn: ahmet@example.com" required>
+                  <input type="email" id="form-email" name="email" class="form-input" placeholder="Örn: ahmet@example.com" required>
                 </div>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="form-subject">Konu:</label>
-                <input type="text" id="form-subject" class="form-input" placeholder="Örn: İş Birliği / Oyun Yayıncılığı / Destek" required>
+                <input type="text" id="form-subject" name="_subject" class="form-input" placeholder="Örn: İş Birliği / Oyun Yayıncılığı / Destek" required>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="form-message">Mesajınız:</label>
-                <textarea id="form-message" class="form-textarea" placeholder="Mesajınızı detaylıca yazabilirsiniz..." required></textarea>
+                <textarea id="form-message" name="message" class="form-textarea" placeholder="Mesajınızı detaylıca yazabilirsiniz..." required></textarea>
               </div>
 
               <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;">

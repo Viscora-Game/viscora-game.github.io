@@ -604,35 +604,73 @@ function initContactForm() {
 
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('form-name').value;
-    const email = document.getElementById('form-email').value;
-    const subject = document.getElementById('form-subject').value;
-    const message = document.getElementById('form-message').value;
+    const name = document.getElementById('form-name').value.trim();
+    const email = document.getElementById('form-email').value.trim();
+    const subject = document.getElementById('form-subject').value.trim();
+    const message = document.getElementById('form-message').value.trim();
 
     const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
+    const originalContent = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '⚡ Gönderiliyor...';
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>E-Posta Gönderiliyor...</span>';
 
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-      form.reset();
+    try {
+      // FormSubmit AJAX API üzerinden doğrudan hamzakarkin67@gmail.com adresine gönder
+      const response = await fetch('https://formsubmit.co/ajax/hamzakarkin67@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          'Gönderen': name,
+          'E-Posta': email,
+          '_subject': `[CyberCore Web Portalı] ${subject}`,
+          'Mesaj': message,
+          '_captcha': 'false',
+          '_template': 'table'
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success !== 'false') {
+        form.reset();
+        if (alertBox) {
+          alertBox.style.display = 'block';
+          alertBox.innerHTML = `
+            <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #a7f3d0; padding: 14px 18px; border-radius: 10px; margin-top: 15px; font-size: 0.95rem; line-height: 1.5;">
+              ✓ <strong>Teşekkürler ${name}!</strong> Mesajınız başarıyla doğrudan Hamza Eren Karkın'ın gelen kutusuna (<code>hamzakarkin67@gmail.com</code>) iletildi. En kısa sürede yanıtlanacaktır.
+            </div>
+          `;
+          setTimeout(() => {
+            alertBox.style.display = 'none';
+          }, 9000);
+        }
+      } else {
+        throw new Error(data.message || 'Gönderim tamamlanamadı.');
+      }
+    } catch (err) {
+      console.warn('FormSubmit AJAX iletimi yapılamadı, doğrudan e-posta istemcisi tetikleniyor:', err);
+
+      // Fallback: Kullanıcının e-posta istemcisini (Outlook, Gmail, Thunderbird, Mail) otomatik aç
+      const mailtoUrl = `mailto:hamzakarkin67@gmail.com?subject=${encodeURIComponent('[CyberCore Portfolyo] ' + subject)}&body=${encodeURIComponent('Ad Soyad: ' + name + '\nE-posta: ' + email + '\n\nMesaj:\n' + message)}`;
+      window.location.href = mailtoUrl;
 
       if (alertBox) {
         alertBox.style.display = 'block';
         alertBox.innerHTML = `
-          <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #a7f3d0; padding: 14px 18px; border-radius: 10px; margin-top: 15px;">
-            ✓ <strong>Teşekkürler ${name}!</strong> Mesajınız başarıyla iletildi. En kısa sürede geri dönüş yapılacaktır.
+          <div style="background: rgba(56, 189, 248, 0.15); border: 1px solid var(--cyan); color: #bae6fd; padding: 14px 18px; border-radius: 10px; margin-top: 15px; font-size: 0.95rem; line-height: 1.5;">
+            ℹ️ E-posta uygulamanız açıldı. Ayrıca mesajınızı doğrudan <a href="mailto:hamzakarkin67@gmail.com" style="color: var(--cyan); font-weight: 700; text-decoration: underline;">hamzakarkin67@gmail.com</a> adresine iletebilirsiniz.
           </div>
         `;
-        setTimeout(() => {
-          alertBox.style.display = 'none';
-        }, 6000);
       }
-    }, 900);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalContent;
+    }
   });
 }
 
