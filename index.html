@@ -1,19 +1,916 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viscora Game</title>
-    <!-- Google AdSense Doğrulama Kodu -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5810332619798187"
-         crossorigin="anonymous"></script>
-    <!-- Otomatik Yönlendirme -->
-    <meta http-equiv="refresh" content="0; url=https://viscora-game.github.io/viscora/">
-    <script type="text/javascript">
-        window.location.href = "https://viscora-game.github.io/viscora/";
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hamza Eren Karkın | CyberCore Interactive - Oyun Geliştirici Portfolyosu & CV</title>
+  <meta name="description" content="Hamza Eren Karkın (CyberCore Interactive) - Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği Öğrencisi & Bağımsız Oyun Geliştiricisi Portfolyosu ve CV. Viscora, Maze of Fear, Eşle Gitsin 3D ! oyunları.">
+  <meta name="keywords" content="Hamza Eren Karkın, Hamza Karkın, Yazılım Mühendisliği, Oyun Geliştirici, Game Developer, Viscora, Maze of Fear, Three.js, WebGL, CyberCore Interactive, Portfolyo, CV">
+  <meta name="theme-color" content="#05070e">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/cybercore_logo.png">
+
+  <!-- Google Fonts: Outfit & Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <p>Yönlendiriliyorsunuz... Eğer yönlendirilmezseniz <a href="https://viscora-game.github.io/viscora/">buraya tıklayın</a>.</p>
+
+  <!-- Arka Plan Siber Parçacıkları ve Izgara -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="cyber-grid-bg"></div>
+  <div class="ambient-aura aura-1"></div>
+  <div class="ambient-aura aura-2"></div>
+
+  <!-- Ana İçerik Sarıcı -->
+  <div class="site-content">
+
+    <!-- ==========================================================================
+         NAVBAR
+         ========================================================================== -->
+    <header class="navbar">
+      <div class="container nav-container">
+        
+        <!-- Marka & Logo -->
+        <a href="#home" class="nav-brand">
+          <svg class="brand-vector-ci" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="metalGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="30%" stop-color="#cbd5e1" />
+                <stop offset="70%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="cyanGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#00f2fe" />
+              </linearGradient>
+              <filter id="neonGlowNav" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00f2fe" flood-opacity="0.9"/>
+              </filter>
+            </defs>
+            <path d="M 125 35 A 72 72 0 1 0 90 172 L 90 148 A 48 48 0 1 1 112 56 Z" fill="url(#metalGradNav)" stroke="#00f2fe" stroke-width="1.5" filter="url(#neonGlowNav)" />
+            <path d="M 134 26 L 160 48 L 144 65 L 122 46 Z" fill="url(#metalGradNav)" stroke="#00f2fe" stroke-width="1.5" filter="url(#neonGlowNav)" />
+            <rect x="94" y="78" width="22" height="66" rx="2" fill="url(#metalGradNav)" stroke="#00f2fe" stroke-width="1.5" filter="url(#neonGlowNav)" />
+            <rect x="94" y="50" width="22" height="20" rx="2" fill="url(#cyanGradNav)" stroke="#ffffff" stroke-width="1" filter="drop-shadow(0 0 8px #00f2fe)" />
+          </svg>
+          <div class="brand-text-group">
+            <span class="brand-name">CYBERCORE</span>
+            <span class="brand-sub">INTERACTIVE</span>
+          </div>
+        </a>
+
+        <!-- Menü Bağlantıları -->
+        <nav>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home" class="nav-link active">Ana Sayfa</a></li>
+            <li><a href="#games" class="nav-link">Oyunlar & Portfolyo</a></li>
+            <li><a href="#about" class="nav-link">Hakkımda</a></li>
+            <li><a href="#cv" class="nav-link">Özgeçmiş (CV)</a></li>
+            <li><a href="#blog" class="nav-link">Geliştirici Günlüğü</a></li>
+            <li><a href="#contact" class="nav-link">İletişim</a></li>
+          </ul>
+        </nav>
+
+        <!-- Sağ Aksiyonlar: Ses Butonu & CTA -->
+        <div class="nav-actions">
+          <button class="audio-toggle-btn" id="audio-toggle-btn" title="Stüdyo Hollywood Sesi" aria-label="Ses Kontrolü">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button class="btn-nav-cta btn-print-cv" title="CV'yi Yazdır / PDF İndir">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>CV Yazdır</span>
+          </button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Menüyü Aç">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ==========================================================================
+         HERO SECTION (GİRİŞ & MARKA SAHNESİ)
+         ========================================================================== -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <!-- Tıklanabilir Büyük Stüdyo Logosu (Ses ve Animasyon) -->
+          <div class="hero-logo-wrapper" id="hero-logo-box" title="Logoya tıkla ve stüdyo sesini dinle!">
+            <svg class="hero-vector-logo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="metalGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="30%" stop-color="#cbd5e1" />
+                  <stop offset="70%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="cyanGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#00f2fe" />
+                </linearGradient>
+                <filter id="neonGlowHero" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#00f2fe" flood-opacity="0.95"/>
+                  <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#0284c7" flood-opacity="0.6"/>
+                </filter>
+              </defs>
+              <path d="M 125 35 A 72 72 0 1 0 90 172 L 90 148 A 48 48 0 1 1 112 56 Z" fill="url(#metalGradHero)" stroke="#00f2fe" stroke-width="1.8" filter="url(#neonGlowHero)" />
+              <path d="M 134 26 L 160 48 L 144 65 L 122 46 Z" fill="url(#metalGradHero)" stroke="#00f2fe" stroke-width="1.8" filter="url(#neonGlowHero)" />
+              <rect x="94" y="78" width="22" height="66" rx="2" fill="url(#metalGradHero)" stroke="#00f2fe" stroke-width="1.8" filter="url(#neonGlowHero)" />
+              <rect x="94" y="50" width="22" height="20" rx="2" fill="url(#cyanGradHero)" stroke="#ffffff" stroke-width="1.2" filter="drop-shadow(0 0 12px #00f2fe)" />
+            </svg>
+            <div class="hero-sound-hint">⚡ TIKLA &amp; SESİ DİNLE</div>
+          </div>
+
+          <!-- Rozet -->
+          <div class="hero-tagline">
+            <span class="dot"></span>
+            <span>Hamza Eren Karkın • Yazılım Mühendisliği Öğrencisi &amp; Oyun Geliştiricisi</span>
+          </div>
+
+          <!-- Ana Başlık -->
+          <h1 class="hero-title">
+            Fizik, Korku ve Akıcı Mekaniklerle Dolu Dünyalar.
+          </h1>
+
+          <!-- Açıklama -->
+          <p class="hero-desc">
+            2D hassasiyet platformer'ı <strong>Viscora</strong>, retro PSX 3D hayatta kalma-korku oyunu <strong>Maze of Fear</strong> ve 3D fizik eşleme bulmacası <strong>Eşle Gitsin 3D !</strong> gibi özgün yapımların yaratıcısı. <strong>Three.js</strong>, <strong>WebGL</strong>, <strong>HTML5 Canvas</strong> ve yerel mobil mimarileriyle doğrudan tarayıcıda ve mobilde sınırları zorlayan oyunlar inşa ediyorum.
+          </p>
+
+          <!-- CTA Butonları -->
+          <div class="hero-cta-group">
+            <a href="#games" class="btn-primary">
+              <i class="fa-solid fa-gamepad"></i>
+              <span>Oyunları Keşfet</span>
+            </a>
+            <a href="#cv" class="btn-secondary">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Özgeçmiş &amp; CV</span>
+            </a>
+            <a href="#contact" class="btn-outline">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>İletişime Geç</span>
+            </a>
+          </div>
+
+          <!-- İstatistik Kartları -->
+          <div class="hero-stats-grid">
+            <div class="stat-box">
+              <div class="stat-number">3+</div>
+              <div class="stat-label">Yayınlanan / Hazır Oyun</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">60 FPS</div>
+              <div class="stat-label">WebGL &amp; Three.js 3D</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">%100</div>
+              <div class="stat-label">Saf Kod &amp; Optimize Fizik</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">Multi</div>
+              <div class="stat-label">Google Play, Web &amp; PC</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         OYUNLAR & PORTFOLYO VİTRİNİ
+         ========================================================================== -->
+    <section class="section" id="games">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">PORTFOLYO &amp; YAPIMLAR</span>
+          <h2 class="section-title">Öne Çıkan Oyunlarım</h2>
+          <p class="section-subtitle">
+            Korku, platform, bulmaca ve taktik strateji türlerinde; sıfırdan motor mimarisi, fizik optimizasyonu ve atmosferik seslerle donatılmış yapımlar.
+          </p>
+        </div>
+
+        <!-- Filtreleme Butonları -->
+        <div class="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">Tümü (5)</button>
+          <button class="filter-btn" data-filter="platformer">2D Platformer</button>
+          <button class="filter-btn" data-filter="horror">3D &amp; Korku</button>
+          <button class="filter-btn" data-filter="puzzle">Bulmaca &amp; 3D</button>
+          <button class="filter-btn" data-filter="strategy">Strateji</button>
+        </div>
+
+        <!-- Oyun Kartları Izgarası -->
+        <div class="games-grid">
+
+          <!-- 1. VISCORA -->
+          <article class="game-card" data-category="platformer">
+            <div class="card-media-wrapper">
+              <img src="assets/images/viscora_cover.jpg" alt="Viscora Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">Yayında</div>
+              <div class="card-category-tag">2D Platformer</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">VISCORA</h3>
+              <p class="card-desc">
+                Milisaniyelik reflekslerin, duvar sıçramalarının (wall jump) ve coyote time gibi e-spor düzeyinde hassas fizik motorunun ön planda olduğu 2D platformer.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">HTML5 Canvas</span>
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">Capacitor</span>
+                <span class="tech-badge">Google Play AAB</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="viscora">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Galeri</span>
+                </button>
+                <a href="https://viscoragame.com" target="_blank" rel="noopener" class="btn-card-external" title="Canlı Web Sürümünü Ziyaret Et (viscoragame.com)">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. MAZE OF FEAR -->
+          <article class="game-card" data-category="horror">
+            <div class="card-media-wrapper">
+              <img src="assets/images/maze_of_fear_feature.png" alt="Maze of Fear Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">60 FPS WebGL</div>
+              <div class="card-category-tag">3D &amp; Korku</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Maze of Fear</h3>
+              <p class="card-desc">
+                90'ların PlayStation 1 (PSX) estetiğini Three.js ile tarayıcıya taşıyan retro birinci şahıs hayatta kalma-korku labirenti. Dinamik sis, taktik fener ve stamina yönetimi.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">Three.js</span>
+                <span class="tech-badge">WebGL 3D</span>
+                <span class="tech-badge">PSX NearestFilter</span>
+                <span class="tech-badge">Dinamik Işık &amp; Sis</span>
+                <span class="tech-badge">Web Audio 3D</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="maze-of-fear">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Oynanış</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="maze-of-fear" title="Detayları Aç">
+                  <i class="fa-solid fa-skull"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. EŞLE GİTSİN 3D ! -->
+          <article class="game-card" data-category="puzzle">
+            <div class="card-media-wrapper">
+              <img src="assets/images/esle_gitsin_feature.png" alt="Eşle Gitsin 3D Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">Google Play &amp; PC</div>
+              <div class="card-category-tag">Bulmaca &amp; 3D</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Eşle Gitsin 3D !</h3>
+              <p class="card-desc">
+                Canlı 3D kart eşleme fiziği, şans çarkı, karakter günlüğü ve acil durum slotlarıyla hem mobilde hem Google Play Games PC'de çalışan zengin bulmaca deneyimi.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">Three.js 3D</span>
+                <span class="tech-badge">MongoDB</span>
+                <span class="tech-badge">Google Play Games PC</span>
+                <span class="tech-badge">TWA / PWA</span>
+                <span class="tech-badge">Çok Dilli Sistem</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="esle-gitsin">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Galeri</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="esle-gitsin" title="Detayları Aç">
+                  <i class="fa-solid fa-cube"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. TAKTİK ÇAĞ SAVUNMASI -->
+          <article class="game-card" data-category="strategy">
+            <div class="card-media-wrapper">
+              <img src="assets/images/maze_of_fear_cover.png" alt="Taktik Çağ Savunması" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-rc">RC v1.0 Sürümü</div>
+              <div class="card-category-tag">Strateji</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Taktik Çağ Savunması</h3>
+              <p class="card-desc">
+                20 kademeli dalga tasarımı, 6 tematik harita, 150 adet çöp toplayıcısız (GC-free) parçacık havuzu ve Web Audio API osilatörleriyle jeneratif chiptune ses motoru.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">ES6 Modules</span>
+                <span class="tech-badge">Canvas 2D</span>
+                <span class="tech-badge">Web Audio Synth</span>
+                <span class="tech-badge">Pooled VFX</span>
+                <span class="tech-badge">TWA / PWA</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="tower-defense">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Mimari</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="tower-defense" title="Detayları Aç">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. PROJE OSMAN: ANOMALİ PROTOKOLÜ -->
+          <article class="game-card" data-category="puzzle">
+            <div class="card-media-wrapper">
+              <img src="assets/images/viscora_cover.jpg" alt="Anomali Protokolü" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-rc">Prototip</div>
+              <div class="card-category-tag">Bulmaca &amp; 3D</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Anomali Protokolü</h3>
+              <p class="card-desc">
+                Yüksek çözünürlüklü görüntü analizleri, anomali işaretleme protokolleri ve gizem dolu olay örgüleriyle oyuncunun algısını zorlayan dedektiflik konsepti.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">HD Görsel Analiz</span>
+                <span class="tech-badge">Event-Driven UI</span>
+                <span class="tech-badge">Prosedürel Olaylar</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="proje-osman">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; İnceleme</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="proje-osman" title="Detayları Aç">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         HAKKIMDA (ABOUT ME) & GELİŞTİRİCİ FELSEFESİ
+         ========================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">VİZYON &amp; BİYOGRAFİ</span>
+          <h2 class="section-title">Geliştirici Hakkında</h2>
+          <p class="section-subtitle">
+            Oyun motorlarının kalbinden tarayıcı mimarilerine uzanan bağımsız bir oyun geliştirme serüveni.
+          </p>
+        </div>
+
+        <div class="about-grid">
+
+          <!-- Sol Sütun: Biyografi ve Hikaye -->
+          <div class="about-text-card">
+            <div class="about-intro-badge">Hamza Eren Karkın — CyberCore Interactive Kurucusu</div>
+            <h3 class="about-heading">Modern Yazılım Mühendisliği &amp; İleri Düzey Oyun Mekanikleri.</h3>
+            
+            <div class="about-paragraphs">
+              <p>
+                Merhaba! Ben <strong>Hamza Eren Karkın</strong>. Ocak 2005'te İstanbul Pendik Kavakpınar'da doğdum. Lise eğitimimi <strong>Pendik Anadolu Lisesi</strong> Sayısal (MF) bölümünde tamamladıktan sonra, şu anda <strong>Bandırma Onyedi Eylül Üniversitesi</strong> Yazılım Mühendisliği bölümünde 3. sınıf lisans öğrencisi olarak eğitimime aktif şekilde devam etmekteyim. 1 yıllık yoğun İngilizce hazırlık eğitimini başarıyla tamamlayarak <strong>B2 seviye İngilizce sertifikası</strong> aldım.
+              </p>
+              <p>
+                Oyun geliştirme vizyonumu, geleneksel kodlama kalıplarının ötesine taşıyarak güncel <strong>Prompt Mühendisliği (Prompt Engineering)</strong> ve yapay zeka destekli modern tekniklerle harmanlıyorum. Her projede en modern yöntemleri öğreniyor, mimarimi sürekli geliştiriyor ve doğrudan pratik üretime döküyorum.
+              </p>
+              <p>
+                Bağımsız oyun stüdyom <strong>CyberCore Interactive</strong> çatısı altında; 2D hassas fizik platformer'ı <strong>Viscora</strong>, Three.js ile retro PS1 atmosferini yakalayan <strong>Maze of Fear</strong> ve Google Play Games PC destekli <strong>Eşle Gitsin 3D !</strong> gibi çok platformlu yapımlara imza attım.
+              </p>
+            </div>
+
+            <!-- Felsefe Vurguları -->
+            <div class="philosophy-highlights">
+              <div class="ph-item">
+                <div class="ph-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div>
+                  <div class="ph-title">Prompt Mühendisliği</div>
+                  <div class="ph-desc">Modern yapay zeka teknikleriyle hızlı öğrenme ve üretim.</div>
+                </div>
+              </div>
+              <div class="ph-item">
+                <div class="ph-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                  <div class="ph-title">Yazılım Mühendisliği</div>
+                  <div class="ph-desc">Bandırma Onyedi Eylül Üni. 3. Sınıf &amp; B2 İngilizce.</div>
+                </div>
+              </div>
+              <div class="ph-item">
+                <div class="ph-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                  <div class="ph-title">Tepkisel Kontroller</div>
+                  <div class="ph-desc">Coyote time, jump buffer ve sıfır gecikmeli fizik mimarisi.</div>
+                </div>
+              </div>
+              <div class="ph-item">
+                <div class="ph-icon"><i class="fa-solid fa-globe"></i></div>
+                <div>
+                  <div class="ph-title">Çoklu Platform</div>
+                  <div class="ph-desc">Web, Android Google Play ve Google Play Games PC.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sağ Sütun: Yetkinlikler Matrisi -->
+          <div class="skills-column">
+
+            <!-- Kategori 1: Oyun Motorları & Grafikler -->
+            <div class="skill-category-card">
+              <h4 class="skill-category-title">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Oyun Motorları &amp; Grafikler</span>
+              </h4>
+              <div class="skills-pills-wrap">
+                <span class="skill-pill"><i class="fa-brands fa-js"></i> Three.js (WebGL 3D)</span>
+                <span class="skill-pill"><i class="fa-solid fa-paintbrush"></i> HTML5 Canvas 2D</span>
+                <span class="skill-pill"><i class="fa-brands fa-unity"></i> Unity C# Engine</span>
+                <span class="skill-pill"><i class="fa-solid fa-vr-cardboard"></i> WebXR / WebGL Shaders</span>
+                <span class="skill-pill"><i class="fa-solid fa-film"></i> NearestFilter PSX Retro</span>
+                <span class="skill-pill"><i class="fa-solid fa-circle-nodes"></i> Particle Systems (VFX)</span>
+              </div>
+            </div>
+
+            <!-- Kategori 2: Programlama Dilleri & Yöntemler -->
+            <div class="skill-category-card">
+              <h4 class="skill-category-title">
+                <i class="fa-solid fa-code"></i>
+                <span>Diller, AI &amp; Temel Teknolojiler</span>
+              </h4>
+              <div class="skills-pills-wrap">
+                <span class="skill-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Mühendisliği &amp; AI</span>
+                <span class="skill-pill"><i class="fa-brands fa-js"></i> JavaScript (ES6+ Modüler)</span>
+                <span class="skill-pill"><i class="fa-brands fa-python"></i> Python (FastAPI / Automation)</span>
+                <span class="skill-pill"><i class="fa-solid fa-code"></i> C# (Game Scripting)</span>
+                <span class="skill-pill"><i class="fa-brands fa-html5"></i> HTML5 / Modern CSS3</span>
+                <span class="skill-pill"><i class="fa-solid fa-headphones"></i> Web Audio API (Chiptune)</span>
+                <span class="skill-pill"><i class="fa-solid fa-language"></i> İngilizce B2 (Sertifikalı)</span>
+                <span class="skill-pill"><i class="fa-solid fa-database"></i> MongoDB / RESTful APIs</span>
+              </div>
+            </div>
+
+            <!-- Kategori 3: Dağıtım, Mobil & Araçlar -->
+            <div class="skill-category-card">
+              <h4 class="skill-category-title">
+                <i class="fa-solid fa-rocket"></i>
+                <span>Dağıtım, Mobil &amp; Araçlar</span>
+              </h4>
+              <div class="skills-pills-wrap">
+                <span class="skill-pill"><i class="fa-brands fa-google-play"></i> Google Play Console (AAB/APK)</span>
+                <span class="skill-pill"><i class="fa-brands fa-android"></i> Capacitor &amp; TWA Mimarisi</span>
+                <span class="skill-pill"><i class="fa-solid fa-laptop-code"></i> Google Play Games PC</span>
+                <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git &amp; Sürüm Kontrolü</span>
+                <span class="skill-pill"><i class="fa-solid fa-image"></i> Blender &amp; Photoshop</span>
+                <span class="skill-pill"><i class="fa-solid fa-cloud"></i> PWA &amp; Service Workers</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ÖZGEÇMİŞ & CV (RESUME) BÖLÜMÜ
+         ========================================================================== -->
+    <section class="section" id="cv">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">KARİYER &amp; METRİKLER</span>
+          <h2 class="section-title">Özgeçmiş &amp; CV</h2>
+          <p class="section-subtitle">
+            Geliştirme geçmişi, bağımsız stüdyo projeleri ve teknik başarıların kronolojik özeti.
+          </p>
+        </div>
+
+        <div class="cv-wrapper">
+
+          <!-- CV Aksiyon Çubuğu -->
+          <div class="cv-action-bar">
+            <div class="cv-profile-header">
+              <img src="assets/images/hamza_eren_karkin.png" alt="Hamza Eren Karkın" class="cv-avatar-img">
+              <div class="cv-identity">
+                <h3>Hamza Eren Karkın</h3>
+                <p>Bandırma Onyedi Eylül Üni. Yazılım Mühendisliği (3. Sınıf) • CyberCore Interactive Kurucusu</p>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--cyan);"></i>
+                  <span>Prompt Mühendisliği ile Gelişen Oyun Geliştiricisi</span>
+                </div>
+              </div>
+            </div>
+            <div class="cv-buttons">
+              <button class="btn-primary btn-print-cv">
+                <i class="fa-solid fa-print"></i>
+                <span>CV'yi Yazdır / PDF İndir</span>
+              </button>
+            </div>
+
+            <!-- CV İletişim & Profil Özeti -->
+            <div class="cv-contact-summary">
+              <a href="tel:+905423316725" class="cv-contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+90 542 331 67 25</span>
+              </a>
+              <a href="mailto:hamzakarkin67@gmail.com" class="cv-contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>hamzakarkin67@gmail.com</span>
+              </a>
+              <a href="https://github.com/Viscora-Game" target="_blank" rel="noopener" class="cv-contact-item">
+                <i class="fa-brands fa-github"></i>
+                <span>github.com/Viscora-Game</span>
+              </a>
+              <a href="https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/" target="_blank" rel="noopener" class="cv-contact-item">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>linkedin.com/in/hamza-karkın</span>
+              </a>
+              <a href="https://www.viscoragame.com/" target="_blank" rel="noopener" class="cv-contact-item">
+                <i class="fa-solid fa-globe"></i>
+                <span>viscoragame.com</span>
+              </a>
+              <a href="https://play.google.com/store/apps/dev?id=5656382228588702142" target="_blank" rel="noopener" class="cv-contact-item">
+                <i class="fa-brands fa-google-play"></i>
+                <span>Google Play</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kronolojik Zaman Çizelgesi (Timeline) -->
+          <div class="timeline">
+
+            <!-- Pozisyon 1: Oyun Projeleri -->
+            <div class="timeline-item">
+              <div class="timeline-date">2025 - GÜNÜMÜZ</div>
+              <h4 class="timeline-title">Kurucu &amp; Lead Game Developer</h4>
+              <div class="timeline-subtitle">CyberCore Interactive — Bağımsız Oyun Stüdyosu</div>
+              <p class="timeline-desc">
+                2025 yılında oyun projelerini üretmeye başladı. Prompt mühendisliği ve modern yapay zeka teknikleriyle öğrenme ve geliştirme sürecini birleştirerek bağımsız yapımlarını tasarladı, kodladı ve mağazalara taşıdı:
+              </p>
+              <ul class="timeline-bullets">
+                <li><strong>Viscora (Mayıs 2025):</strong> 2D Canvas tabanlı fizik hassasiyet platformer'ını sıfırdan geliştirdi; Google Play Store için AAB/APK ve web sürümünü yayınladı (viscoragame.com).</li>
+                <li><strong>Maze of Fear (Haziran 2025):</strong> 90'lar PSX grafik doku filtresini (NearestFilter), dinamik sis derinliğini ve gerçek zamanlı fener gölgelerini Three.js ile 60 FPS tarayıcıda çalıştırdı.</li>
+                <li><strong>Eşle Gitsin 3D ! (Temmuz 2025):</strong> 3D kart eşleme oyununu MongoDB veritabanı, TWA yerel AdMob desteği ve Google Play Games PC sertifikasyonuyla yayınladı.</li>
+                <li><strong>Taktik Çağ Savunması:</strong> 20 kademeli dalga ve prosedürel Web Audio API ses motoruna sahip kule savunma altyapısını kodladı.</li>
+              </ul>
+            </div>
+
+            <!-- Eğitim 1: Üniversite -->
+            <div class="timeline-item">
+              <div class="timeline-date">2023 - GÜNÜMÜZ</div>
+              <h4 class="timeline-title">Lisans: Yazılım Mühendisliği (3. Sınıf)</h4>
+              <div class="timeline-subtitle">Bandırma Onyedi Eylül Üniversitesi (BANÜ)</div>
+              <p class="timeline-desc">
+                2023 yılında üniversiteye başladı. 1 yıllık zorunlu İngilizce hazırlık eğitiminin ardından 2 yıllık lisans eğitimini geride bıraktı; şu anda 3. sınıf öğrencisi olarak eğitimine devam etmektedir.
+              </p>
+              <ul class="timeline-bullets">
+                <li><strong>1 Yıl İngilizce Hazırlık (2023 - 2024):</strong> B2 seviye İngilizce yeterlilik sertifikası ile başarıyla tamamlandı.</li>
+                <li><strong>2 Yıllık Lisans Eğitimi (2024 - 2026):</strong> Veri yapıları, algoritmalar, nesne yönelimli programlama, modern yazılım mimarileri.</li>
+                <li><strong>Prompt Mühendisliği &amp; AI İş Akışları:</strong> Oyun geliştirme sürecini güncel prompt mühendisliği teknikleriyle öğrenip hızla pratik üretime dönüştürme.</li>
+              </ul>
+            </div>
+
+            <!-- Eğitim 2: Lise -->
+            <div class="timeline-item">
+              <div class="timeline-date">2019 - 2023</div>
+              <h4 class="timeline-title">Lise: Sayısal (MF) Bölümü Mezuniyeti</h4>
+              <div class="timeline-subtitle">Pendik Anadolu Lisesi — İstanbul / Pendik</div>
+              <p class="timeline-desc">
+                İleri düzey matematik, fen bilimleri ve analitik problem çözme temellerinin atıldığı lise eğitimi.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         BLOG & GELİŞTİRİCİ GÜNLÜĞÜ (DEVLOGS)
+         ========================================================================== -->
+    <section class="section" id="blog">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">BİLGİ PAYLAŞIMI &amp; MAKALE</span>
+          <h2 class="section-title">Geliştirici Günlüğü (Devlog)</h2>
+          <p class="section-subtitle">
+            Oyun projelerimin geliştirilme sürecinde karşılaştığım teknik zorluklar, WebGL çözümleri ve fizik matematiği üzerine yazılar.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+
+          <!-- Makale 1: PSX Korku -->
+          <article class="blog-card" data-article-modal="psx-horror-devlog">
+            <div class="blog-meta">
+              <span class="blog-tag">WebGL &amp; 3D</span>
+              <span class="blog-date">⏱️ 6 dk okuma</span>
+            </div>
+            <h3 class="blog-title">Three.js ile PSX Tarzı Retro Korku Atmosferi Yaratmak: Maze of Fear</h3>
+            <p class="blog-excerpt">
+              Modern grafiklerin aşırı cilalı dünyasından sıyrılarak, 90'ların PlayStation 1 pikselliğini, NearestFilter dokularını ve dinamik fener gölgelerini Three.js ile tarayıcıda 60 FPS nasıl modelledik?
+            </p>
+            <span class="blog-read-link">
+              <span>Makalenin Devamını Oku</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </article>
+
+          <!-- Makale 2: Platform Fiziği -->
+          <article class="blog-card" data-article-modal="platformer-physics">
+            <div class="blog-meta">
+              <span class="blog-tag">Oyun Fiziği</span>
+              <span class="blog-date">⏱️ 5 dk okuma</span>
+            </div>
+            <h3 class="blog-title">2D Platformer'larda Kusursuz Kontrol Hissi ve Hassas Fizik Matematiği: Viscora</h3>
+            <p class="blog-excerpt">
+              Celeste ve Super Meat Boy gibi kült platform oyunlarının arkasındaki sır: Coyote Time, Jump Buffering, değişken zıplama yüksekliği ve duvarda sürtünme fiziğinin saf JavaScript ile kodlanması.
+            </p>
+            <span class="blog-read-link">
+              <span>Makalenin Devamını Oku</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </article>
+
+          <!-- Makale 3: Web to Google Play -->
+          <article class="blog-card" data-article-modal="web-to-googleplay">
+            <div class="blog-meta">
+              <span class="blog-tag">Yayınlama &amp; Mobil</span>
+              <span class="blog-date">⏱️ 7 dk okuma</span>
+            </div>
+            <h3 class="blog-title">Web Tabanlı 3D Oyunları Google Play Store ve PC'ye Taşıma: Eşle Gitsin 3D</h3>
+            <p class="blog-excerpt">
+              Three.js ve HTML5 ile geliştirilen bir 3D oyunu Google Play Store için AAB, TWA ve Google Play Games PC uyumlu yerel bir yapıya dönüştürmenin kritik adımları.
+            </p>
+            <span class="blog-read-link">
+              <span>Makalenin Devamını Oku</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         İLETİŞİM & BAĞLANTILAR (CONTACT & SOCIALS)
+         ========================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">BAĞLANTI &amp; İŞ BİRLİĞİ</span>
+          <h2 class="section-title">İletişime Geçin</h2>
+          <p class="section-subtitle">
+            Oyun projeleri, yayıncılık teklifleri, teknik iş birlikleri veya aklınıza takılan her türlü konu için bana ulaşabilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Sol Sütun: Mesaj Formu -->
+          <div class="contact-card">
+            <h3 class="form-title">Doğrudan Mesaj Gönderin</h3>
+            <p class="form-subtitle">Formu doldurarak doğrudan geliştirici e-posta gelen kutusuna mesaj bırakabilirsiniz.</p>
+
+            <form class="contact-form" id="developer-contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="form-name">Adınız &amp; Soyadınız:</label>
+                  <input type="text" id="form-name" class="form-input" placeholder="Örn: Ahmet Yılmaz" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="form-email">E-Posta Adresiniz:</label>
+                  <input type="email" id="form-email" class="form-input" placeholder="Örn: ahmet@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-subject">Konu:</label>
+                <input type="text" id="form-subject" class="form-input" placeholder="Örn: İş Birliği / Oyun Yayıncılığı / Destek" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-message">Mesajınız:</label>
+                <textarea id="form-message" class="form-textarea" placeholder="Mesajınızı detaylıca yazabilirsiniz..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>MESAJI GÖNDER</span>
+              </button>
+            </form>
+
+            <div id="contact-form-alert" style="display: none;"></div>
+          </div>
+
+          <!-- Sağ Sütun: İletişim Bilgileri ve Sosyal Ağlar -->
+          <div class="contact-info-panel">
+
+            <!-- Kişisel E-posta Kartı -->
+            <div class="info-item-card">
+              <div class="info-icon-box">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="info-content" style="flex-grow: 1;">
+                <h4>Kişisel E-Posta</h4>
+                <a href="mailto:hamzakarkin67@gmail.com">hamzakarkin67@gmail.com</a>
+              </div>
+              <button class="btn-outline" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyToClipboard('hamzakarkin67@gmail.com', this)">
+                Kopyala
+              </button>
+            </div>
+
+            <!-- Telefon Kartı -->
+            <div class="info-item-card">
+              <div class="info-icon-box">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="info-content" style="flex-grow: 1;">
+                <h4>Telefon &amp; WhatsApp</h4>
+                <a href="tel:+905423316725">+90 542 331 67 25</a>
+              </div>
+              <button class="btn-outline" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyToClipboard('05423316725', this)">
+                Kopyala
+              </button>
+            </div>
+
+            <!-- Stüdyo & Destek E-postası -->
+            <div class="info-item-card">
+              <div class="info-icon-box">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div class="info-content" style="flex-grow: 1;">
+                <h4>Stüdyo Destek &amp; Oyun Künyesi</h4>
+                <a href="mailto:viscoragames@gmail.com">viscoragames@gmail.com</a>
+              </div>
+              <button class="btn-outline" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyToClipboard('viscoragames@gmail.com', this)">
+                Kopyala
+              </button>
+            </div>
+
+            <!-- Konum Kartı -->
+            <div class="info-item-card">
+              <div class="info-icon-box">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="info-content">
+                <h4>Çalışma Alanı &amp; Konum</h4>
+                <p>Türkiye — Global &amp; Remote İş Birliği</p>
+              </div>
+            </div>
+
+            <!-- Sosyal Ağ Butonları Izgarası -->
+            <div class="social-links-grid">
+              
+              <a href="https://github.com/Viscora-Game" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://www.instagram.com/cybercore.interactive/" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+              </a>
+
+              <a href="https://www.tiktok.com/@viscora.game" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+              </a>
+
+              <a href="https://www.viscoragame.com/" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-solid fa-globe"></i>
+                <span>Viscora Web</span>
+              </a>
+
+              <a href="https://play.google.com/store/apps/dev?id=5656382228588702142" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-google-play"></i>
+                <span>Google Play</span>
+              </a>
+
+              <a href="https://itch.io" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-itch-io"></i>
+                <span>itch.io</span>
+              </a>
+
+              <a href="https://discord.com" target="_blank" rel="noopener" class="social-btn">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord</span>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer class="footer">
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <div class="footer-brand">
+            <a href="#home" class="nav-brand" style="display: inline-flex;">
+              <div class="brand-text-group">
+                <span class="brand-name">CYBERCORE</span>
+                <span class="brand-sub">INTERACTIVE</span>
+              </div>
+            </a>
+            <p>
+              Modern WebGL 3D, HTML5 Canvas ve native mobil ekosistemi için yüksek hassasiyetli, atmosferik bağımsız oyunlar geliştiren yaratıcı oyun stüdyosu.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Oyunlar</h4>
+            <ul class="footer-links">
+              <li><a href="#games" class="footer-link">VISCORA (2D Platformer)</a></li>
+              <li><a href="#games" class="footer-link">Maze of Fear (PSX Korku)</a></li>
+              <li><a href="#games" class="footer-link">Eşle Gitsin 3D ! (Bulmaca)</a></li>
+              <li><a href="#games" class="footer-link">Taktik Çağ Savunması</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Hızlı Gezinme</h4>
+            <ul class="footer-links">
+              <li><a href="#about" class="footer-link">Hakkımda</a></li>
+              <li><a href="#cv" class="footer-link">Özgeçmiş &amp; CV</a></li>
+              <li><a href="#blog" class="footer-link">Geliştirici Günlüğü</a></li>
+              <li><a href="#contact" class="footer-link">İletişim &amp; Künye</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Hamza Eren Karkın • CyberCore Interactive. Tüm hakları saklıdır.</p>
+          <p>HTML5, Three.js, Canvas &amp; Saf Web Teknolojileriyle Tasarlandı.</p>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       MODAL PENCERESİ (OYUN & BLOG DETAYLARI)
+       ========================================================================== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-body-content">
+        <!-- İçerik JavaScript ile dinamik yerleştirilir -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Kodları -->
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
