@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <!-- Arka Plan Gradyanı -->
+    <linearGradient id="bgGradTD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b18" />
+      <stop offset="50%" stop-color="#0a152e" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+
+    <!-- Neon Camgöbeği Gradyanı -->
+    <linearGradient id="cyanNeonTD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#00f2fe" />
+    </linearGradient>
+
+    <!-- Amber & Gold Gradyanı -->
+    <linearGradient id="amberNeonTD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+
+    <!-- Parıltı Filtresi -->
+    <filter id="glowCyanTD" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowAmberTD" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Izgara Deseni -->
+    <pattern id="gridTD" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00f2fe" stroke-width="0.75" stroke-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <!-- 1. Arka Plan -->
+  <rect width="800" height="450" fill="url(#bgGradTD)" />
+  <rect width="800" height="450" fill="url(#gridTD)" />
+
+  <!-- 2. Siber Radar & Taktik Çemberler -->
+  <g opacity="0.25">
+    <circle cx="400" cy="210" r="160" fill="none" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="6, 8" />
+    <circle cx="400" cy="210" r="120" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.4" />
+    <circle cx="400" cy="210" r="190" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="14, 14" />
+    <line x1="160" y1="210" x2="640" y2="210" stroke="#00f2fe" stroke-width="0.75" stroke-opacity="0.3" stroke-dasharray="4, 4" />
+    <line x1="400" y1="30" x2="400" y2="390" stroke="#00f2fe" stroke-width="0.75" stroke-opacity="0.3" stroke-dasharray="4, 4" />
+  </g>
+
+  <!-- 3. Köşe Taktik Arayüz (HUD) İşaretçileri -->
+  <g stroke="#00f2fe" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M 25 45 L 25 25 L 45 25" />
+    <path d="M 775 45 L 775 25 L 755 25" />
+    <path d="M 25 405 L 25 425 L 45 425" />
+    <path d="M 775 405 L 775 425 L 755 425" />
+  </g>
+
+  <!-- Üst Durum Rozeti -->
+  <rect x="260" y="32" width="280" height="28" rx="14" fill="#030712" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.8" />
+  <circle cx="278" cy="46" r="4" fill="#f59e0b" filter="url(#glowAmberTD)" />
+  <text x="405" y="51" font-family="'Orbitron', sans-serif" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle" letter-spacing="2">
+    TAKTIK KULE SAVUNMASI // GELIŞTIRILIYOR
+  </text>
+
+  <!-- 4. Merkez: Taktik Kalkan & Büyük Soru İşareti -->
+  <g transform="translate(400, 205)">
+    <!-- Dış Altıgen Kalkan Çerçevesi -->
+    <polygon points="0,-105 85,-50 85,50 0,105 -85,50 -85,-50" fill="#040b1a" stroke="url(#cyanNeonTD)" stroke-width="3" filter="url(#glowCyanTD)" />
+    <polygon points="0,-92 74,-44 74,44 0,92 -74,44 -74,-44" fill="#061226" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.5" stroke-dasharray="8, 6" />
+
+    <!-- Kule Savaşçısı / Kalkan İçi Desenleri -->
+    <path d="M -40 30 L 0 55 L 40 30" fill="none" stroke="#00f2fe" stroke-width="1.5" stroke-opacity="0.5" />
+    <path d="M -30 -40 L 0 -60 L 30 -40" fill="none" stroke="#00f2fe" stroke-width="1.5" stroke-opacity="0.5" />
+
+    <!-- BÜYÜK GLOWING SORU İŞARETİ (?) -->
+    <text x="0" y="32" font-family="'Orbitron', Impact, sans-serif" font-size="96" font-weight="900" fill="url(#cyanNeonTD)" text-anchor="middle" filter="url(#glowCyanTD)">
+      ?
+    </text>
+  </g>
+
+  <!-- 5. Alt Başlık ve YAKINDA Şeridi -->
+  <g transform="translate(400, 365)">
+    <!-- Arka plan şeridi -->
+    <rect x="-170" y="-18" width="340" height="38" rx="8" fill="rgba(10, 21, 46, 0.85)" stroke="url(#amberNeonTD)" stroke-width="1.8" filter="url(#glowAmberTD)" />
+    
+    <!-- Metinler -->
+    <text x="0" y="7" font-family="'Orbitron', sans-serif" font-size="18" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="4">
+      ⚡ ÇOK YAKINDA ⚡
+    </text>
+  </g>
+
+  <!-- Bilgi Notu -->
+  <text x="400" y="415" font-family="'Outfit', sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" letter-spacing="1">
+    Yeni Dalgalar, Boss Savaşları ve Chiptune Ses Motoru Kodlanıyor
+  </text>
+</svg>

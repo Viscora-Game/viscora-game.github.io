@@ -723,6 +723,31 @@ body {
   box-shadow: 0 0 8px var(--amber);
 }
 
+.badge-upcoming {
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.12) !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+}
+.badge-upcoming::before {
+  content: '?';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  background: #f59e0b;
+  color: #000;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 900;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.media-upcoming {
+  border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+}
+
 .card-category-tag {
   position: absolute;
   bottom: 16px;

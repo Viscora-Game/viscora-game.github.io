@@ -140,12 +140,12 @@ const GAMES_DATABASE = {
     title: 'Taktik Çağ Savunması',
     subtitle: '2D Top-Down Tactical Tower Defense Engine',
     category: 'Strateji',
-    status: 'Release Candidate (v1.0-RC)',
-    statusClass: 'badge-rc',
-    cover: 'assets/images/maze_of_fear_cover.png',
+    status: '🔒 Geliştirme Aşamasında (Yakında)',
+    statusClass: 'badge-upcoming',
+    cover: 'assets/images/coming_soon_tower_defense.svg',
     icon: 'assets/images/cybercore_logo.png',
     screenshots: [
-      'assets/images/maze_of_fear_cover.png'
+      'assets/images/coming_soon_tower_defense.svg'
     ],
     overview: 'Taktik Çağ Savunması, modüler yöneticileri (GameManager, WaveManager, EnemyManager, TowerManager), çöp toplayıcısız (GC-free) 150 parçacıklı efekt havuzunu ve Web Audio API osilatörleriyle çalışan jeneratif chiptune müzik motorunu barındıran gelişmiş bir kule savunma oyunudur.',
     lore: 'Kraliyet Kalesi\'ne doğru akın eden 20 kademeli zırhlı birlikler, hava filoları ve devasa boss akınlarına karşı vadi, çöl, kar, bataklık, lav ve krallık temalı 6 farklı savaş alanında taktik kuleler inşa edin.',
@@ -167,7 +167,7 @@ const GAMES_DATABASE = {
       'Kule seviyesine göre değişen namlu geri tepmesi (recoil) ve alev efektleri'
     ],
     links: [
-      { label: '🕹️ Test Sahnesi ve Canlı Demo', url: '../Proje Kule Savunma/index.html', primary: true }
+      { label: '⚡ Geliştirme Süreci Devam Ediyor (Yakında)', url: '#games', primary: true }
     ]
   },
 
@@ -176,12 +176,12 @@ const GAMES_DATABASE = {
     title: 'Anomali Protokolü',
     subtitle: 'Atmosferik Psikolojik Gözlem & Anomali Tespiti',
     category: 'Bulmaca & 3D',
-    status: 'Geliştirme Aşamasında',
-    statusClass: 'badge-rc',
-    cover: 'assets/images/viscora_cover.jpg',
+    status: '🔒 Gizli Protokol / Yakında',
+    statusClass: 'badge-upcoming',
+    cover: 'assets/images/coming_soon_anomali.svg',
     icon: 'assets/images/cybercore_logo.png',
     screenshots: [
-      'assets/images/viscora_cover.jpg'
+      'assets/images/coming_soon_anomali.svg'
     ],
     overview: 'Yüksek çözünürlüklü görüntü analizleri, anomali işaretleme protokolleri ve gizem dolu olay örgüleriyle oyuncunun dikkat ve algısını zorlayan deneysel bir dedektiflik/gözlem projesi.',
     lore: 'Siber gözlem kameralarındaki ufak bozulmalar, gölgelerin yer değiştirmesi ve ortam seslerindeki mikroskobik sapmalar büyük bir anomali zincirinin habercisi.',
@@ -199,7 +199,7 @@ const GAMES_DATABASE = {
       'Katmanlı dedektiflik hikaye anlatımı'
     ],
     links: [
-      { label: '🔍 Prototip Bilgileri', url: '#', primary: true }
+      { label: '🔍 Protokol Dosyası Kilitli (Yakında)', url: '#games', primary: true }
     ]
   }
 };

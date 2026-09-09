@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <!-- Arka Plan Gradyanı -->
+    <linearGradient id="bgGradAnomali" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070312" />
+      <stop offset="50%" stop-color="#110724" />
+      <stop offset="100%" stop-color="#04020a" />
+    </linearGradient>
+
+    <!-- Kırmızı / Mor Gizem Gradyanı -->
+    <linearGradient id="purpleGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#7e22ce" />
+    </linearGradient>
+
+    <linearGradient id="crimsonWarnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#e11d48" />
+    </linearGradient>
+
+    <!-- Parıltı Filtresi -->
+    <filter id="glowPurple" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur1" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowCrimson" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- CRT Tarama Çizgisi Deseni -->
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+    </pattern>
+
+    <!-- Teknik Nokta Izgarası -->
+    <pattern id="dotGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#a855f7" fill-opacity="0.15" />
+    </pattern>
+  </defs>
+
+  <!-- 1. Arka Plan -->
+  <rect width="800" height="450" fill="url(#bgGradAnomali)" />
+  <rect width="800" height="450" fill="url(#dotGrid)" />
+
+  <!-- 2. Kamera Arayüzü & Gözlem Çaprazları (HUD) -->
+  <g stroke="#a855f7" stroke-width="1.2" opacity="0.35" fill="none">
+    <rect x="50" y="35" width="700" height="380" rx="4" stroke-dasharray="16, 12" />
+    <!-- Hedef Artıları -->
+    <line x1="400" y1="50" x2="400" y2="100" />
+    <line x1="400" y1="320" x2="400" y2="370" />
+    <line x1="120" y1="210" x2="180" y2="210" />
+    <line x1="620" y1="210" x2="680" y2="210" />
+    <!-- Köşe L işaretleri -->
+    <path d="M 60 70 L 60 45 L 85 45" stroke="#f43f5e" stroke-width="2.5" />
+    <path d="M 740 70 L 740 45 L 715 45" stroke="#f43f5e" stroke-width="2.5" />
+    <path d="M 60 380 L 60 405 L 85 405" stroke="#f43f5e" stroke-width="2.5" />
+    <path d="M 740 380 L 740 405 L 715 405" stroke="#f43f5e" stroke-width="2.5" />
+  </g>
+
+  <!-- Üst Gizli Dosya Başlığı -->
+  <rect x="230" y="24" width="340" height="30" rx="4" fill="#090414" stroke="#f43f5e" stroke-width="1.5" />
+  <circle cx="250" cy="39" r="4" fill="#f43f5e" filter="url(#glowCrimson)" />
+  <text x="405" y="44" font-family="'Orbitron', sans-serif" font-size="11" font-weight="700" fill="#fda4af" text-anchor="middle" letter-spacing="2">
+    [ TOP SECRET // ERİŞİM KISITLI PROTOKOL ]
+  </text>
+
+  <!-- Kamera Kayıt İndikatörü -->
+  <g transform="translate(680, 48)">
+    <circle cx="0" cy="0" r="5" fill="#f43f5e" filter="url(#glowCrimson)" />
+    <text x="-12" y="4" font-family="'Orbitron', sans-serif" font-size="10" font-weight="700" fill="#f43f5e" text-anchor="end">REC</text>
+  </g>
+
+  <!-- 3. Merkez: Anomali Gözlem Çemberi & Büyük Soru İşareti -->
+  <g transform="translate(400, 205)">
+    <!-- Çift Dönen Gizem Çemberleri -->
+    <circle cx="0" cy="0" r="110" fill="#0d051a" stroke="url(#purpleGlowGrad)" stroke-width="2.5" filter="url(#glowPurple)" />
+    <circle cx="0" cy="0" r="95" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="10, 10" stroke-opacity="0.6" />
+    <circle cx="0" cy="0" r="125" fill="none" stroke="#c084fc" stroke-width="1" stroke-dasharray="4, 12" stroke-opacity="0.4" />
+
+    <!-- BÜYÜK GLOWING SORU İŞARETİ (?) -->
+    <text x="0" y="36" font-family="'Orbitron', Impact, sans-serif" font-size="105" font-weight="900" fill="url(#purpleGlowGrad)" text-anchor="middle" filter="url(#glowPurple)">
+      ?
+    </text>
+  </g>
+
+  <!-- 4. Alt Başlık ve YAKINDA Şeridi -->
+  <g transform="translate(400, 360)">
+    <!-- Şerit Kutusu -->
+    <rect x="-190" y="-18" width="380" height="38" rx="6" fill="rgba(17, 7, 36, 0.9)" stroke="url(#crimsonWarnGrad)" stroke-width="1.8" filter="url(#glowCrimson)" />
+    
+    <!-- Metin -->
+    <text x="0" y="7" font-family="'Orbitron', sans-serif" font-size="17" font-weight="900" fill="#fda4af" text-anchor="middle" letter-spacing="3">
+      🔒 ANOMALİ PROTOKOLÜ • YAKINDA
+    </text>
+  </g>
+
+  <!-- Açıklama -->
+  <text x="400" y="415" font-family="'Outfit', sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" letter-spacing="1">
+    Proje Osman // Gözlem, Psikolojik Dedektiflik &amp; Olay Örgüsü Geliştiriliyor
+  </text>
+
+  <!-- 5. CRT Tarama Çizgileri Kaplaması -->
+  <rect width="800" height="450" fill="url(#scanlines)" pointer-events="none" />
+</svg>
