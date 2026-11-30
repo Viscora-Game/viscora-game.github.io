@@ -147,7 +147,7 @@
 
           <!-- Açıklama -->
           <p class="hero-desc">
-            2D hassasiyet platformer'ı <strong>Viscora</strong>, retro PSX 3D hayatta kalma-korku oyunu <strong>Maze of Fear</strong> ve 3D fizik eşleme bulmacası <strong>Eşle Gitsin 3D !</strong> gibi özgün yapımların yaratıcısı. <strong>Three.js</strong>, <strong>WebGL</strong>, <strong>HTML5 Canvas</strong> ve yerel mobil mimarileriyle doğrudan tarayıcıda ve mobilde sınırları zorlayan oyunlar inşa ediyorum.
+            2D hassasiyet platformer'ı <strong>Viscora</strong>, retro PSX 3D hayatta kalma-korku oyunu <strong>Maze of Fear</strong>, dikey sapan arcade oyunu <strong>Jelly Climb</strong>, dünya keşif &amp; kelime bulmacası <strong>Word &amp; World</strong> ve 3D fizik eşleme oyunu <strong>Eşle Gitsin 3D !</strong> gibi özgün yapımların yaratıcısı. <strong>Three.js</strong>, <strong>WebGL</strong>, <strong>React 19</strong>, <strong>Canvas 2D</strong> ve <strong>Capacitor (iOS/Android)</strong> mimarileriyle doğrudan mobilde ve webde sınırları zorlayan oyunlar inşa ediyorum.
           </p>
 
           <!-- CTA Butonları -->
@@ -169,20 +169,20 @@
           <!-- İstatistik Kartları -->
           <div class="hero-stats-grid">
             <div class="stat-box">
-              <div class="stat-number">3+</div>
-              <div class="stat-label">Yayınlanan / Hazır Oyun</div>
+              <div class="stat-number">8+</div>
+              <div class="stat-label">Bağımsız Oyun Projesi</div>
             </div>
             <div class="stat-box">
               <div class="stat-number">60 FPS</div>
-              <div class="stat-label">WebGL &amp; Three.js 3D</div>
+              <div class="stat-label">WebGL, Canvas &amp; Three.js</div>
             </div>
             <div class="stat-box">
               <div class="stat-number">%100</div>
-              <div class="stat-label">Saf Kod &amp; Optimize Fizik</div>
+              <div class="stat-label">Saf Kod &amp; Modern Mimariler</div>
             </div>
             <div class="stat-box">
               <div class="stat-number">Multi</div>
-              <div class="stat-label">Google Play, Web &amp; PC</div>
+              <div class="stat-label">iOS, Android, Web &amp; PC</div>
             </div>
           </div>
 
@@ -200,17 +200,19 @@
           <span class="section-badge">PORTFOLYO &amp; YAPIMLAR</span>
           <h2 class="section-title">Öne Çıkan Oyunlarım</h2>
           <p class="section-subtitle">
-            Korku, platform, bulmaca ve taktik strateji türlerinde; sıfırdan motor mimarisi, fizik optimizasyonu ve atmosferik seslerle donatılmış yapımlar.
+            Arcade, korku, platform, trivia bulmaca, roguelite ve tycoon türlerinde; sıfırdan motor mimarisi, fizik optimizasyonu ve atmosferik seslerle donatılmış yapımlar.
           </p>
         </div>
 
         <!-- Filtreleme Butonları -->
         <div class="portfolio-filters">
-          <button class="filter-btn active" data-filter="all">Tümü (5)</button>
+          <button class="filter-btn active" data-filter="all">Tümü (8+ Yapım)</button>
+          <button class="filter-btn" data-filter="arcade">Arcade &amp; Mobil</button>
+          <button class="filter-btn" data-filter="puzzle">Bulmaca &amp; Trivia</button>
           <button class="filter-btn" data-filter="platformer">2D Platformer</button>
           <button class="filter-btn" data-filter="horror">3D &amp; Korku</button>
-          <button class="filter-btn" data-filter="puzzle">Bulmaca &amp; 3D</button>
-          <button class="filter-btn" data-filter="strategy">Strateji</button>
+          <button class="filter-btn" data-filter="strategy">Strateji &amp; Roguelite</button>
+          <button class="filter-btn" data-filter="tycoon">Tycoon &amp; Simülasyon</button>
         </div>
 
         <!-- Oyun Kartları Izgarası -->
@@ -370,6 +372,130 @@
             </div>
           </article>
 
+          <!-- 6. JELLY CLIMB -->
+          <article class="game-card" data-category="arcade">
+            <div class="card-media-wrapper">
+              <img src="assets/images/jelly_climb_cover.png" alt="Jelly Climb Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">iOS &amp; Android</div>
+              <div class="card-category-tag">Arcade &amp; Mobil</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Jelly Climb</h3>
+              <p class="card-desc">
+                9:16 dikey mobil sapan fiziği (slingshot), hacim korumalı esneme (squash &amp; stretch), çift modlu MongoDB küresel sıralama sistemi ve dev Boss Craggo dövüşü.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">Capacitor iOS &amp; Android</span>
+                <span class="tech-badge">MongoDB Live</span>
+                <span class="tech-badge">Canvas 2D</span>
+                <span class="tech-badge">Sapan Fiziği</span>
+                <span class="tech-badge">Web Audio Synth</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="jelly-climb">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Galeri</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="jelly-climb" title="Detayları Aç">
+                  <i class="fa-solid fa-mobile-screen-button"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. WORD & WORLD -->
+          <article class="game-card" data-category="puzzle">
+            <div class="card-media-wrapper">
+              <img src="assets/images/word_world_cover.png" alt="Word and World Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">Web &amp; Mobil</div>
+              <div class="card-category-tag">Bulmaca &amp; Trivia</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Word &amp; World</h3>
+              <p class="card-desc">
+                Wordle mekaniğinden ilham alan; taktik futbol sahaları, kült sinema, bilim, coğrafya ve gastronomi ile zenginleştirilmiş 8 büyük dünya ve 275+ seviyeli bulmaca oyunu.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">React 19</span>
+                <span class="tech-badge">Tailwind CSS v4</span>
+                <span class="tech-badge">Vite</span>
+                <span class="tech-badge">275+ Seviye</span>
+                <span class="tech-badge">Taktik İlk 11 Modu</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="word-and-world">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Dünyalar</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="word-and-world" title="Detayları Aç">
+                  <i class="fa-solid fa-earth-americas"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. SURVI RUN -->
+          <article class="game-card" data-category="strategy">
+            <div class="card-media-wrapper">
+              <img src="assets/images/survi_run_cover.svg" alt="Survi Run Oyun Kapağı" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-rc">Erken Erişim / Alpha</div>
+              <div class="card-category-tag">Strateji &amp; Roguelite</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Survi Run</h3>
+              <p class="card-desc">
+                Yüzlerce düşman sürüsüyle dolu karanlık arenalarda akıcı hareket, otomatik hedefleme ve dinamik yetenek yükseltmeleriyle hayatta kalmaya odaklanan Horde Roguelite.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Vite</span>
+                <span class="tech-badge">Horde Swarm AI</span>
+                <span class="tech-badge">60 FPS Render</span>
+                <span class="tech-badge">Yetenek Ağaçları</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="survi-run">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Mekanik</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="survi-run" title="Detayları Aç">
+                  <i class="fa-solid fa-person-running"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. MARTIVA -->
+          <article class="game-card" data-category="tycoon">
+            <div class="card-media-wrapper">
+              <img src="assets/images/martiva_cover.svg" alt="MARTIVA Süpermarket Tycoon" class="card-img" loading="lazy">
+              <div class="card-badge-status badge-live">Oynanabilir Demo</div>
+              <div class="card-category-tag">Tycoon &amp; Simülasyon</div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">MARTIVA</h3>
+              <p class="card-desc">
+                Küçük bir bakkaldan devasa hipermarkete uzanan rahatlatıcı 2.5D izometrik tycoon simülasyonu. Müşteri yapay zekası, dinamik stok reyonları ve personel otomasyonu.
+              </p>
+              <div class="tech-badges-list">
+                <span class="tech-badge">HTML5 Canvas 2.5D</span>
+                <span class="tech-badge">İzometrik Render</span>
+                <span class="tech-badge">Customer AI</span>
+                <span class="tech-badge">Web Audio API</span>
+                <span class="tech-badge">Idle Otomasyon</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-card-details" data-game-modal="martiva">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Detaylar &amp; Oynanış</span>
+                </button>
+                <button class="btn-card-external" data-game-modal="martiva" title="Detayları Aç">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -486,8 +612,11 @@
               </h4>
               <div class="skills-pills-wrap">
                 <span class="skill-pill"><i class="fa-brands fa-google-play"></i> Google Play Console (AAB/APK)</span>
+                <span class="skill-pill"><i class="fa-brands fa-apple"></i> iOS App Store (Capacitor)</span>
                 <span class="skill-pill"><i class="fa-brands fa-android"></i> Capacitor &amp; TWA Mimarisi</span>
                 <span class="skill-pill"><i class="fa-solid fa-laptop-code"></i> Google Play Games PC</span>
+                <span class="skill-pill"><i class="fa-brands fa-react"></i> React 19 &amp; Tailwind</span>
+                <span class="skill-pill"><i class="fa-solid fa-bolt"></i> Vite &amp; TypeScript</span>
                 <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git &amp; Sürüm Kontrolü</span>
                 <span class="skill-pill"><i class="fa-solid fa-image"></i> Blender &amp; Photoshop</span>
                 <span class="skill-pill"><i class="fa-solid fa-cloud"></i> PWA &amp; Service Workers</span>
@@ -578,9 +707,13 @@
                 2025 yılında oyun projelerini üretmeye başladı. Prompt mühendisliği ve modern yapay zeka teknikleriyle öğrenme ve geliştirme sürecini birleştirerek bağımsız yapımlarını tasarladı, kodladı ve mağazalara taşıdı:
               </p>
               <ul class="timeline-bullets">
-                <li><strong>Viscora (Mayıs 2025):</strong> 2D Canvas tabanlı fizik hassasiyet platformer'ını sıfırdan geliştirdi; Google Play Store için AAB/APK ve web sürümünü yayınladı (viscoragame.com).</li>
-                <li><strong>Maze of Fear (Haziran 2025):</strong> 90'lar PSX grafik doku filtresini (NearestFilter), dinamik sis derinliğini ve gerçek zamanlı fener gölgelerini Three.js ile 60 FPS tarayıcıda çalıştırdı.</li>
-                <li><strong>Eşle Gitsin 3D ! (Temmuz 2025):</strong> 3D kart eşleme oyununu MongoDB veritabanı, TWA yerel AdMob desteği ve Google Play Games PC sertifikasyonuyla yayınladı.</li>
+                <li><strong>Jelly Climb (2026):</strong> iOS App Store &amp; Android uyumlu dikey sapan (slingshot) arcade oyunu, çift modlu MongoDB canlı skor tablosu ve Boss Craggo savaş fazları.</li>
+                <li><strong>Word &amp; World (2026):</strong> 8 büyük dünya ve 32 alt kategorili 275+ seviyeli React 19 / Tailwind casual kelime ve taktik futbol ilk 11 tahmin oyunu.</li>
+                <li><strong>Survi Run (2026):</strong> TypeScript ve Vite tabanlı Horde Roguelite dalga hayatta kalma mekaniği ve optimize sürü AI motoru.</li>
+                <li><strong>MARTIVA (2026):</strong> 2.5D izometrik Canvas süpermarket idle/tycoon simülasyonu, müşteri yapay zekası ve personel otomasyonu.</li>
+                <li><strong>Viscora (2025):</strong> 2D Canvas tabanlı fizik hassasiyet platformer'ını sıfırdan geliştirdi; Google Play Store için AAB/APK ve web sürümünü yayınladı (viscoragame.com).</li>
+                <li><strong>Maze of Fear (2025):</strong> 90'lar PSX grafik doku filtresini (NearestFilter), dinamik sis derinliğini ve gerçek zamanlı fener gölgelerini Three.js ile 60 FPS tarayıcıda çalıştırdı.</li>
+                <li><strong>Eşle Gitsin 3D ! (2025):</strong> 3D kart eşleme oyununu MongoDB veritabanı, TWA yerel AdMob desteği ve Google Play Games PC sertifikasyonuyla yayınladı.</li>
                 <li><strong>Taktik Çağ Savunması:</strong> 20 kademeli dalga ve prosedürel Web Audio API ses motoruna sahip kule savunma altyapısını kodladı.</li>
               </ul>
             </div>

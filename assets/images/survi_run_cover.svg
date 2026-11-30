@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <!-- Karanlık Dalga Gradyanı -->
+    <linearGradient id="bgSurvi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03050a" />
+      <stop offset="40%" stop-color="#18071e" />
+      <stop offset="80%" stop-color="#0e0414" />
+      <stop offset="100%" stop-color="#020306" />
+    </linearGradient>
+
+    <!-- Ateş & Kan Kırmızı Gradyanı -->
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="50%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#be123c" />
+    </linearGradient>
+
+    <!-- Mor & Siber Mavi Vurgu -->
+    <linearGradient id="magicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <!-- Parıltı Filtreleri -->
+    <filter id="glowCrimson" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowMagic" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Radar / Düşman Dalga Çemberi -->
+    <pattern id="hordeGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f43f5e" stroke-width="0.75" stroke-opacity="0.1" />
+    </pattern>
+  </defs>
+
+  <!-- 1. Arka Plan -->
+  <rect width="800" height="450" fill="url(#bgSurvi)" />
+  <rect width="800" height="450" fill="url(#hordeGrid)" />
+
+  <!-- 2. Arena Dairesel Enerji Dalgası -->
+  <circle cx="400" cy="205" r="160" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8, 12" opacity="0.3" />
+  <circle cx="400" cy="205" r="115" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="6, 6" opacity="0.4" />
+  <circle cx="400" cy="205" r="70" fill="#f43f5e" opacity="0.08" filter="blur(25px)" />
+
+  <!-- 3. Merkez: Hayatta Kalan Savaşçı & Büyü Kılıçları -->
+  <g transform="translate(400, 195)">
+    <!-- Dönen Kalkan Çemberi -->
+    <polygon points="0,-85 60,-60 85,0 60,60 0,85 -60,60 -85,0 -60,-60" fill="none" stroke="url(#magicGrad)" stroke-width="2" filter="url(#glowMagic)" />
+
+    <!-- Çapraz Kılıçlar / Taarruz İkonu -->
+    <path d="M -45 -45 L 45 45 M -35 -45 L -45 -35 M 35 45 L 45 35" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" filter="url(#glowCrimson)" />
+    <path d="M 45 -45 L -45 45 M 35 -45 L 45 -35 M -35 45 L -45 35" stroke="url(#magicGrad)" stroke-width="4" stroke-linecap="round" filter="url(#glowMagic)" />
+
+    <!-- Kahraman Enerji Çekirdeği -->
+    <circle cx="0" cy="0" r="18" fill="#ffffff" filter="url(#glowMagic)" />
+    <circle cx="0" cy="0" r="10" fill="#38bdf8" />
+  </g>
+
+  <!-- 4. Üst Rozet -->
+  <rect x="260" y="30" width="280" height="28" rx="14" fill="#18040d" stroke="#f43f5e" stroke-width="1.5" stroke-opacity="0.9" />
+  <circle cx="278" cy="44" r="4" fill="#f43f5e" filter="url(#glowCrimson)" />
+  <text x="405" y="49" font-family="'Orbitron', sans-serif" font-size="11" font-weight="700" fill="#fda4af" text-anchor="middle" letter-spacing="2">
+    HORDE ROGUELITE // ALPHA v0.9
+  </text>
+
+  <!-- 5. Ana Başlık -->
+  <text x="400" y="355" font-family="'Orbitron', sans-serif" font-size="36" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="6">
+    SURVI RUN
+  </text>
+  <text x="400" y="385" font-family="'Outfit', sans-serif" font-size="14" font-weight="700" fill="#f43f5e" text-anchor="middle" letter-spacing="3">
+    DALGA HAYATTA KALMA &amp; AKSİYON ROGUELITE
+  </text>
+
+  <!-- Alt Bilgi Şeridi -->
+  <text x="400" y="418" font-family="'Outfit', sans-serif" font-size="12" font-weight="400" fill="#94a3b8" text-anchor="middle">
+    TypeScript • Vite • Yüzlerce Aktif Düşman Sürüsü • 60 FPS
+  </text>
+</svg>

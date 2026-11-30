@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <!-- Arka Plan Gradyanı -->
+    <linearGradient id="bgMartiva" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="50%" stop-color="#0f2b48" />
+      <stop offset="100%" stop-color="#061224" />
+    </linearGradient>
+
+    <!-- Zümrüt & Turkuaz Gradyanı -->
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Canlı Altın / Para Gradyanı -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Parıltı Filtresi -->
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- İzometrik Zemin Izgarası -->
+    <pattern id="isoGrid" width="60" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 0 17 L 30 0 L 60 17 L 30 34 Z" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <!-- 1. Arka Plan -->
+  <rect width="800" height="450" fill="url(#bgMartiva)" />
+  <rect width="800" height="450" fill="url(#isoGrid)" />
+
+  <!-- 2. Arka Plan Dairesel Işık -->
+  <circle cx="400" cy="210" r="170" fill="#10b981" opacity="0.12" filter="blur(40px)" />
+  <circle cx="400" cy="210" r="100" fill="#00f2fe" opacity="0.15" filter="blur(30px)" />
+
+  <!-- 3. İzometrik Market Binası & Market Arabası İkonu -->
+  <g transform="translate(400, 195)">
+    <!-- İzometrik Kaide / Platform -->
+    <polygon points="0,-75 140,0 0,75 -140,0" fill="#0f172a" stroke="#10b981" stroke-width="2.5" filter="url(#glowGreen)" />
+    <polygon points="-140,0 0,75 0,105 -140,30" fill="#09111e" stroke="#059669" stroke-width="1.5" />
+    <polygon points="140,0 0,75 0,105 140,30" fill="#040913" stroke="#047857" stroke-width="1.5" />
+
+    <!-- Market Çatısı / Mağaza Sembolü -->
+    <polygon points="0,-120 75,-78 0,-36 -75,-78" fill="url(#emeraldGrad)" stroke="#6ee7b7" stroke-width="2" />
+    <polygon points="-75,-78 0,-36 0,-10 -75,-52" fill="#047857" />
+    <polygon points="75,-78 0,-36 0,-10 75,-52" fill="#065f46" />
+
+    <!-- Büyük Alışveriş Sepeti / İkon (Neon Altın & Beyaz) -->
+    <g transform="translate(-32, -88) scale(1.35)">
+      <!-- Sepet Gövdesi -->
+      <path d="M 4 8 L 10 8 L 18 32 L 40 32 L 46 14 L 14 14" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="20" cy="38" r="3.5" fill="#fef08a" />
+      <circle cx="38" cy="38" r="3.5" fill="#fef08a" />
+      <path d="M 22 18 L 22 28 M 30 18 L 30 28 M 38 18 L 38 28" stroke="#fef08a" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+      <!-- Parlayan Kalp / Başarı -->
+      <circle cx="28" cy="2" r="7" fill="#10b981" filter="url(#glowGreen)" />
+      <text x="28" y="5" font-family="'Orbitron', sans-serif" font-size="9" font-weight="900" fill="#fff" text-anchor="middle">$</text>
+    </g>
+  </g>
+
+  <!-- 4. Başlık ve Rozet -->
+  <!-- Üst Kategori Rozeti -->
+  <rect x="270" y="32" width="260" height="28" rx="14" fill="#022c22" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.9" />
+  <circle cx="288" cy="46" r="4" fill="#34d399" filter="url(#glowGreen)" />
+  <text x="405" y="51" font-family="'Orbitron', sans-serif" font-size="11" font-weight="700" fill="#6ee7b7" text-anchor="middle" letter-spacing="2">
+    2.5D TYCOON // SÜPERMARKET
+  </text>
+
+  <!-- Ana Oyun Başlığı -->
+  <text x="400" y="358" font-family="'Orbitron', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="6">
+    MARTIVA
+  </text>
+  <text x="400" y="388" font-family="'Outfit', sans-serif" font-size="14" font-weight="600" fill="#34d399" text-anchor="middle" letter-spacing="3">
+    MOBİL IDLE / MARKET YÖNETİM SİMÜLASYONU
+  </text>
+
+  <!-- Alt Bilgi Şeridi -->
+  <text x="400" y="420" font-family="'Outfit', sans-serif" font-size="12" font-weight="400" fill="#94a3b8" text-anchor="middle">
+    HTML5 Canvas 2.5D İzometrik Render • Müşteri AI • Otomasyon
+  </text>
+</svg>

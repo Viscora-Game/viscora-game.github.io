@@ -201,6 +201,155 @@ const GAMES_DATABASE = {
     links: [
       { label: '🔍 Protokol Dosyası Kilitli (Yakında)', url: '#games', primary: true }
     ]
+  },
+
+  'jelly-climb': {
+    id: 'jelly-climb',
+    title: 'Jelly Climb',
+    subtitle: 'Vertical Slingshot Arcade & Procedural Boss Climb',
+    category: 'Arcade & Mobil',
+    status: 'iOS & Android / Yayında',
+    statusClass: 'badge-live',
+    cover: 'assets/images/jelly_climb_cover.png',
+    icon: 'assets/images/jelly_climb_icon.png',
+    screenshots: [
+      'assets/images/jelly_climb_cover.png',
+      'assets/images/jelly_climb_ss1.png',
+      'assets/images/jelly_climb_ss2.png',
+      'assets/images/jelly_climb_ss3.png'
+    ],
+    overview: 'Jelly Climb, 9:16 dikey mobil ekranlar için geliştirilmiş; duvardan duvara yapışkan sapan mekaniği (slingshot), hacim korumalı esneme fiziği (squash & stretch), çift modlu MongoDB küresel sıralama sistemi ve prosedürel seviye jeneratörü barındıran hızlı ve tatmin edici bir arcade tırmanış oyunudur.',
+    lore: 'Biyolüminesans jöle karakterinizle derin mağaralardan (Cavern) başlayıp Mor Vadi, Bulutlar, Buzul Zirvesi ve Kozmos katmanlarına tırmanın! Yükselen kızgın magmadan kaçın, dikenli tuzakları ve buz duvarlarını aşın, dev Boss Craggo ile yüzleşin!',
+    techStack: [
+      'HTML5 Canvas 2D Yüksek Performans',
+      'Capacitor (iOS App Store & Android TWA)',
+      'MongoDB Canlı Çift Modlu Skor Tablosu',
+      'Sticky Slingshot & Squash Physics',
+      'Web Audio API Jeneratif Synth',
+      'Haptic Feedback Titreşim API'
+    ],
+    controls: [
+      { key: 'Sürükle & Bırak', action: 'Sapan Fırlatma ve Yön Nişangahı' },
+      { key: 'Tempo Çarpanı (x1-x5)', action: 'Hızlı Fırlatma Serileriyle Hızlanma' },
+      { key: 'Close Call', action: 'Tuzakların Yanından Geçince Ağır Çekim' }
+    ],
+    highlights: [
+      '2 Farklı Oyun Modu: Sonsuz Klasik Tırmanış ve Yükselen Magma (Rising Floor)',
+      'Devasa Boss Savaşı: Craggo ve özel saldırı fazları',
+      '5 Biyolüminesans renk paleti ve 6 açılabilir gardırop aksesuarı',
+      'iOS App Store ve Google Play uyumlu yerel Capacitor mimarisi'
+    ],
+    links: [
+      { label: '🎮 Oyunu Test Et / Yerel Sunucu', url: '../New Game/index.html', primary: true }
+    ]
+  },
+
+  'word-and-world': {
+    id: 'word-and-world',
+    title: 'Word & World',
+    subtitle: 'Kelime Avı ve Dünya Keşfi Oyunu',
+    category: 'Bulmaca & Trivia',
+    status: 'Web & Mobil / Yayında',
+    statusClass: 'badge-live',
+    cover: 'assets/images/word_world_cover.png',
+    icon: 'assets/images/word_world_icon.png',
+    screenshots: [
+      'assets/images/word_world_cover.png',
+      'assets/images/word_world_ss1.jpg',
+      'assets/images/word_world_ss2.jpg',
+      'assets/images/word_world_ss3.png'
+    ],
+    overview: 'Word & World, Wordle mekaniğinden ilham alan; taktiksel futbol sahaları, kült sinema, bilim, coğrafya, doğa ve gastronomi ile zenginleştirilmiş premium 3D casual mobil kelime ve genel kültür bulmaca oyunudur.',
+    lore: '8 Büyük Keşif Dünyası ve 32 alt kategoride toplam 275+ zengin seviye! Şampiyonlar Ligi ve efsane ilk 11 futbol sahalarından Oscar ödüllü başyapıtlara, kuantum fiziğinden dünya mutfaklarına uzanan entelektüel ve sürükleyici bir keşif serüveni.',
+    techStack: [
+      'React 19 & Modern Component Mimari',
+      'Tailwind CSS v4 Yüksek Performans UI',
+      'Vite Hızlı Derleme Altyapısı',
+      'Canvas Confetti Parçacık Kutlamaları',
+      'Responsive Mobile-First PWA Mimarisi'
+    ],
+    controls: [
+      { key: 'Klavye / Sanal Tuşlar', action: 'Harf Girişi ve Kelime Tahmini' },
+      { key: 'Taktik Saha İnceleme', action: 'Futbolcu Dizilişine Göre Takım Tahmini' },
+      { key: 'İpucu Kartları', action: 'Kültürel & Ansiklopedik Bilgi Notu Açma' }
+    ],
+    highlights: [
+      '20 Efsane İlk 11 taktik sahası ve takım tahmin modu',
+      '8 Büyük Dünya: Spor, Sinema, Tarih, Bilim, Coğrafya, Doğa, Müzik, Mutfak',
+      '275+ Zengin Seviye ve özel ansiklopedik başarı kartları',
+      'Göz alıcı modern tipografi ve dinamik kutlama efektleri'
+    ],
+    links: [
+      { label: '🌍 Oyunu Başlat / Web Demo', url: '../Kelime Avı Oyunu/index.html', primary: true }
+    ]
+  },
+
+  'survi-run': {
+    id: 'survi-run',
+    title: 'Survi Run',
+    subtitle: 'Fast-Paced Horde Survival Roguelite',
+    category: 'Strateji & Roguelite',
+    status: 'Erken Erişim / Alpha',
+    statusClass: 'badge-rc',
+    cover: 'assets/images/survi_run_cover.svg',
+    icon: 'assets/images/survi_run_hero.png',
+    screenshots: [
+      'assets/images/survi_run_cover.svg'
+    ],
+    overview: 'Survi Run, dalga dalga gelen yüzlerce düşman sürüsü arasında hayatta kalmaya çalıştığınız, dinamik yetenek seçimleri ve akıcı dövüş dinamikleri barındıran hızlı tempolu bir 2D Horde Roguelite oyunudur.',
+    lore: 'Arenada hayatta kalmak için savaş sanatları (Warfare), hareket kabiliyeti (Mobility) ve savunma (Defense) ağaçlarını doğru kombine etmeli, seviye atladıkça yeni pasif güçlendirmeleri seçerek boss akınlarını püskürtmelisiniz.',
+    techStack: [
+      'TypeScript & Katı Tip Güvenliği',
+      'Vite Geliştirme Ortamı',
+      'HTML5 Canvas 2D Horde AI Motoru',
+      'Optimize Sürü Algoritması (Boids / Swarm)'
+    ],
+    controls: [
+      { key: 'W / A / S / D veya Sanal Joystick', action: 'Karakter Yönlendirme & Kaçınma' },
+      { key: 'Otomatik Hedefleme', action: 'En Yakın Düşmana Akıllı Taarruz' }
+    ],
+    highlights: [
+      'Ekranda aynı anda yüzlerce düşman varken 60 FPS akıcılık',
+      'Üç ana yetenek dalı: Taarruz, Çeviklik ve Zırh',
+      'Hızlı ve bağımlılık yapan roguelite ilerleme döngüsü'
+    ],
+    links: [
+      { label: '⚔️ Alfa Sürümünü Test Et', url: '../Survi Run/index.html', primary: true }
+    ]
+  },
+
+  'martiva': {
+    id: 'martiva',
+    title: 'MARTIVA',
+    subtitle: 'Mobil Idle / Tycoon Süpermarket Simülasyonu',
+    category: 'Tycoon & Simülasyon',
+    status: 'Oynanabilir Demo',
+    statusClass: 'badge-live',
+    cover: 'assets/images/martiva_cover.svg',
+    icon: 'assets/images/cybercore_logo.png',
+    screenshots: [
+      'assets/images/martiva_cover.svg'
+    ],
+    overview: 'MARTIVA, küçük ve samimi bir mahalle bakkalından başlayıp zamanla dev bir hipermarket zincirine dönüştüğünüz rahatlatıcı, renkli ve tatmin edici bir 2.5D izometrik idle/tycoon simülasyonudur.',
+    lore: 'Reyonları doldurun, kasa kuyruklarını yönetin, kasiyerler (Ahmet, Zeynep, Can) işe alarak mağazanızı otomatikleştirin ve kazandığınız gelirle yeni gurme, teknoloji ve fırın reyonları inşa edin!',
+    techStack: [
+      'HTML5 Canvas 2.5D İzometrik Render',
+      'Vanilla JavaScript (ES6+)',
+      'Müşteri Davranış Ağaçları (Behavior AI)',
+      'Web Audio API Rahatlatıcı Mağaza Sesleri'
+    ],
+    controls: [
+      { key: 'Sol Tık / Dokunma', action: 'Reyon İkmal & Kasa Hızlandırma' },
+      { key: 'Menü Butonları', action: 'Yükseltmeler, Personel & Yeni Reyon Açılışı' }
+    ],
+    highlights: [
+      'Düşünce balonlarıyla hareket eden sevimli müşteri yapay zekası',
+      'Reyon doluluk seviyelerine göre dinamik azalan ürün grafikleri',
+      'Otomasyona geçiş ve pasif gelir mekanikleri'
+    ],
+    links: [
+      { label: '🛒 Süpermarketi Yönet', url: '../Mini Game/index.html', primary: true }
+    ]
   }
 };
 
