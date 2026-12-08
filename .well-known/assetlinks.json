@@ -34,5 +34,18 @@
         "CB:39:96:05:DF:53:6B:F8:00:60:B7:5E:B2:51:67:3A:07:EA:17:33:B4:52:20:49:D4:F7:BA:8C:7C:03:32:DA"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hata404.td",
+      "sha256_cert_fingerprints": [
+        "E8:CE:3D:F2:A9:86:6A:AD:DE:1B:3D:25:F2:13:B9:B7:95:DC:FE:21:AB:C1:23:95:D7:8F:51:41:D6:CE:44:B2",
+        "5E:12:F7:31:28:58:2E:64:4A:88:2E:23:BA:66:79:5B:99:2B:4A:7F:A5:89:55:65:F8:2C:FB:0C:0A:3A:2E:E6",
+        "53:FD:16:40:16:CE:51:31:B9:8F:5A:B5:58:34:74:FE:F1:2E:A1:E8:25:00:D8:01:7B:29:32:D3:B9:F0:CC:3B",
+        "D7:13:33:90:8B:BE:4E:0F:5F:4D:C6:49:BE:85:A2:05:B3:8F:91:A0:46:71:4B:B6:89:69:E1:01:DA:20:D4:80"
+      ]
+    }
   }
 ]
