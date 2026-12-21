@@ -47,5 +47,18 @@
         "D7:13:33:90:8B:BE:4E:0F:5F:4D:C6:49:BE:85:A2:05:B3:8F:91:A0:46:71:4B:B6:89:69:E1:01:DA:20:D4:80"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.crownofash.game",
+      "sha256_cert_fingerprints": [
+        "65:0D:BD:8D:80:08:50:94:DA:DD:A4:FE:C1:D9:F6:A7:AD:49:7D:2D:69:29:BB:78:2A:71:F3:47:E2:8F:8B:84",
+        "E6:DA:AF:EA:CF:E1:68:5F:F8:77:49:E6:13:90:41:EE:FA:14:0D:BE:00:9F:CC:12:E7:44:DD:2E:2D:FB:91:BA",
+        "D1:1D:3C:2B:A7:4B:01:EF:26:8A:B8:4C:68:6D:4E:77:B8:91:AF:76:74:FD:CA:B8:AF:D0:7B:36:0A:02:13:96",
+        "0F:74:BC:D2:BC:0F:BB:95:94:F1:46:9B:86:F4:EF:E6:B7:1C:7B:F4:7F:03:8F:D5:63:0C:12:01:0A:83:70:A9"
+      ]
+    }
   }
 ]
